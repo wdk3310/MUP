@@ -1,0 +1,9 @@
+PyMPDATA==1.7.3
+numba
+numpy
+scipy
+matplotlib
+jupyter
+nbclient
+ipykernel
+pyyaml

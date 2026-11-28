@@ -1,0 +1,6 @@
+__pycache__/
+.ipynb_checkpoints/
+*.tif
+solina.html
+solina_files/
+.quarto/
