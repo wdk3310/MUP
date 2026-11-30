@@ -13,8 +13,12 @@ jobs:
           python-version: "3.12"
       - uses: quarto-dev/quarto-actions/setup@v2
       - run: pip install -r requirements.txt
-      - run: quarto render solina.ipynb --to html --execute
+      - run: quarto render solina.ipynb --to typst --execute
       - uses: actions/upload-artifact@v7
         with:
-          name: solina-wyniki
-          path: solina.html
+          name: sprawozdanie
+          path: solina.pdf
+      - uses: actions/upload-artifact@v7
+        with:
+          name: animacja
+          path: solina_animacja.gif

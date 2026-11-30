@@ -7,3 +7,4 @@ jupyter
 nbclient
 ipykernel
 pyyaml
+pillow

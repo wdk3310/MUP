@@ -4,9 +4,9 @@ Projekt z przedmiotu *Modelowanie układów przepływowych*. Dwuwymiarowe równa
 z batymetrią, liczone schematem MPDATA (`PyMPDATA`) z podziałem Stranga jak w `shallow_water_2d.ipynb`
 z zajęć. Teren z Copernicus DEM GLO-30, wyłom w zaporze sparametryzowany szerokością, położeniem i głębokością.
 
-Notatnik `solina.ipynb` to zwięzłe sprawozdanie (ok. 2 strony A4): krótki opis modelu i danych, animacja h(x, y, t),
-mapy zalania i opis wyników dla jednej wyrwy 300 m oraz trzech wyrw po 100 m w równych odstępach. Kod jest ukryty
-w raporcie (przycisk **Kod** pokazuje źródło notatnika).
+Notatnik `solina.ipynb` to zwięzłe sprawozdanie (2 strony A4, PDF przez Quarto i Typst, wykresy SVG): krótki opis
+modelu i danych, wybrane klatki h(x, y, t), wypływ przez wyrwy i mapy zalania dla jednej wyrwy 300 m oraz trzech wyrw
+po 100 m w równych odstępach. Pełna animacja zapisuje się jako osobny plik `solina_animacja.gif`, do którego odsyła PDF.
 
 ## Struktura
 
@@ -14,13 +14,13 @@ w raporcie (przycisk **Kod** pokazuje źródło notatnika).
 - `swe/solina.py`: geometria: teren, założone dno zalewu, zapora i wyłom
 - `swe/runs.py`: uruchamianie scenariusza i diagnostyki
 - `scripts/prepare_terrain.py`: przygotowanie `data/solina_terrain.npz` z pliku GeoTIFF (lokalnie, plik DEM nie jest w repo)
-- `.github/workflows/solina.yml`: GitHub Actions renderuje notatnik Quarto do jednego pliku HTML (wykresy SVG osadzone w środku), artefakt `solina-wyniki`
+- `.github/workflows/solina.yml`: GitHub Actions wykonuje notatnik i publikuje dwa artefakty: `sprawozdanie` (`solina.pdf`) i `animacja` (`solina_animacja.gif`)
 
 ## Lokalnie
 
 ```
 pip install -r requirements.txt
-quarto render solina.ipynb --to html --execute
+quarto render solina.ipynb --to typst --execute
 ```
 
-Całość liczy się ok. 4 minut na CPU.
+Całość liczy się ok. 5 minut na CPU.
